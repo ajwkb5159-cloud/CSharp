@@ -522,6 +522,8 @@ namespace DeviceCommunication.Manager
                 case DeviceType.SiemensPLC:
                 case DeviceType.ModbusTcp:
                     return device.IpAddress;
+                case DeviceType.AlsonCamera:
+                    return device.AlsonServerIp ?? "-"; // ALSON设备使用专用字段
                 case DeviceType.ModbusRtu:
                 case DeviceType.SJ410Roughness:
                     return "-"; // RTU和SJ410不使用IP
@@ -540,6 +542,8 @@ namespace DeviceCommunication.Manager
                 case DeviceType.SiemensPLC:
                 case DeviceType.ModbusTcp:
                     return device.Port.ToString();
+                case DeviceType.AlsonCamera:
+                    return device.AlsonServerPort.ToString(); // ALSON设备使用专用字段
                 case DeviceType.ModbusRtu:
                     return "-"; // RTU不使用网络端口
                 default:

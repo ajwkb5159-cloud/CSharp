@@ -207,8 +207,21 @@ namespace DeviceCommunication.Manager
             if (config == null) return;
 
             txtName.Text = config.Name;
-            txtIpAddress.Text = config.IpAddress;
-            numPort.Value = config.Port;
+
+            // 根据设备类型加载不同的IP和端口字段
+            if (config.Type == DeviceType.AlsonCamera)
+            {
+                // ALSON设备使用专用字段
+                txtIpAddress.Text = config.AlsonServerIp;
+                numPort.Value = config.AlsonServerPort;
+            }
+            else
+            {
+                // 其他设备使用通用字段
+                txtIpAddress.Text = config.IpAddress;
+                numPort.Value = config.Port;
+            }
+
             numSlaveAddress.Value = config.SlaveAddress;
             cmbSerialPort.Text = config.SerialPort;
             cmbBaudRate.Text = config.BaudRate.ToString();
@@ -250,8 +263,21 @@ namespace DeviceCommunication.Manager
 
             DeviceConfig.Name = txtName.Text.Trim();
             DeviceConfig.Type = ((ComboBoxItem)cmbDeviceType.SelectedItem).Value;
-            DeviceConfig.IpAddress = txtIpAddress.Text.Trim();
-            DeviceConfig.Port = (int)numPort.Value;
+
+            // 根据设备类型保存到不同的IP和端口字段
+            if (DeviceConfig.Type == DeviceType.AlsonCamera)
+            {
+                // ALSON设备保存到专用字段
+                DeviceConfig.AlsonServerIp = txtIpAddress.Text.Trim();
+                DeviceConfig.AlsonServerPort = (int)numPort.Value;
+            }
+            else
+            {
+                // 其他设备保存到通用字段
+                DeviceConfig.IpAddress = txtIpAddress.Text.Trim();
+                DeviceConfig.Port = (int)numPort.Value;
+            }
+
             DeviceConfig.SlaveAddress = (byte)numSlaveAddress.Value;
             DeviceConfig.SerialPort = cmbSerialPort.Text.Trim();
 
