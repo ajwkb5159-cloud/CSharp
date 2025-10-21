@@ -1,0 +1,204 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class Client
+{
+    private IntPtr m_client = IntPtr.Zero;
+
+    public Client()
+    {
+        m_client = AlsonSDKSharp.Client_constructor();
+        if (m_client == IntPtr.Zero)
+        {
+            throw new ClientException("Failed to create client instance");
+        }
+    }
+
+    ~Client()
+    {
+        AlsonSDKSharp.Client_destructor(m_client);
+    }
+
+    public ClassicDeviceController createDeviceController()
+    {
+        return new ClassicDeviceController(m_client);
+    }
+
+    public DeviceParameterManager createDeviceParameterManager()
+    {
+        return new DeviceParameterManager(m_client);
+    }
+
+    public void connect(string serverIp, int serverPort)
+    {
+        int num = AlsonSDKSharp.Client_connect(m_client, serverIp, serverPort);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Connecting device failed");
+        }
+    }
+
+    public void connectByConnectionMode(string serverIp, int serverPort, AlsonClientConnectionMode clientConnectionMode, AlsonServerConnectionStatus serverConnectionStatus)
+    {
+        int num = AlsonSDKSharp.Client_connectByConnectionMode(m_client, serverIp, serverPort, clientConnectionMode, serverConnectionStatus);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Connecting device failed");
+        }
+    }
+
+    public static List<ServerInfo> discovery()
+    {
+        ulong totalServerInfo = 0uL;
+        IntPtr serverInfoList = IntPtr.Zero;
+        List<ServerInfo> list = new List<ServerInfo>();
+        if (AlsonSDKSharp.Client_discovery(ref totalServerInfo, out serverInfoList) == 0)
+        {
+            IntPtr[] array = new IntPtr[(uint)totalServerInfo];
+            Marshal.Copy(serverInfoList, array, 0, (int)totalServerInfo);
+            IntPtr[] array2 = array;
+            for (int i = 0; i < array2.Length; i++)
+            {
+                ServerInfo item = new ServerInfo(array2[i]);
+                list.Add(item);
+            }
+        }
+
+        return list;
+    }
+
+    public void disconnect()
+    {
+        int num = AlsonSDKSharp.Client_disconnect(m_client);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Disconnect failed");
+        }
+    }
+
+    public string getServerIp()
+    {
+        IntPtr serverIp = IntPtr.Zero;
+        int num = AlsonSDKSharp.Client_getServerIp(m_client, out serverIp);
+        if (num != 0)
+        {
+            throw new ClientException(num, " Client_getServerIp failed ");
+        }
+
+        return serverIp.ToString();
+    }
+
+    public int getServerPort()
+    {
+        int serverPort = 0;
+        int num = AlsonSDKSharp.Client_getServerPort(m_client, out serverPort);
+        if (num != 0)
+        {
+            throw new ClientException(num, " Client_getServerPort failed ");
+        }
+
+        return serverPort;
+    }
+
+    public string getServerAddress()
+    {
+        IntPtr serverAddress;
+        int num = AlsonSDKSharp.Client_getServerAddress(m_client, out serverAddress);
+        if (num != 0)
+        {
+            throw new ClientException(num, " Client_getServerAddress failed ");
+        }
+
+        return serverAddress.ToString();
+    }
+
+    public bool isConnected()
+    {
+        int num;
+        int num2 = AlsonSDKSharp.Client_isConnected(m_client, out num);
+        if (num2 != 0)
+        {
+            throw new ClientException(num2, " Client_getServerAddress failed ");
+        }
+
+        if (num == 0)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static void initLog(string configurationFilePath)
+    {
+        AlsonSDKSharp.Client_initLog(configurationFilePath);
+    }
+
+    public void setHeartbeatTimeout(int heartbeatTimeout)
+    {
+        int num = AlsonSDKSharp.Client_setHeartbeatTimeout(m_client, heartbeatTimeout);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to set heartbeat timeout time");
+        }
+    }
+
+    public int getHeartbeatTimeout()
+    {
+        int heartbeatTimeout = 0;
+        int num = AlsonSDKSharp.Client_getHeartbeatTimeout(m_client, ref heartbeatTimeout);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to get heartbeat timeout time");
+        }
+
+        return heartbeatTimeout;
+    }
+
+    public void destroyServer()
+    {
+        int num = AlsonSDKSharp.Client_destroyServer(m_client);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to Client_destroyServer");
+        }
+    }
+
+    public void updateClock()
+    {
+        int num = AlsonSDKSharp.Client_updateClock(m_client);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Update clock synchronization failed");
+        }
+    }
+
+    private void freeStrList(ref IntPtr allIds, ulong totalIds)
+    {
+        AlsonSDKSharp.Client_freeStrList(ref allIds, totalIds);
+    }
+
+    public void setDisconnectedByExceptionCaller(CallbackDelegate callback)
+    {
+        int num = AlsonSDKSharp.Client_setDisconnectedByExceptionCaller(m_client, callback);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Client_setDisconnectedByExceptionCaller failed");
+        }
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

@@ -1,0 +1,638 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class AlsonSDKSharp
+{
+    private const string path1 = "alson_communication_c_client.dll";
+
+    private const string path2 = "alson_classic_c_client.dll";
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern IntPtr Client_constructor();
+
+    [DllImport("alson_communication_c_client.dll", CallingConvention = CallingConvention.StdCall, CharSet = CharSet.Ansi)]
+    public static extern int Client_connect(IntPtr client, string serverIp, int serverPort);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_discovery(ref ulong totalServerInfo, out IntPtr serverInfoList);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void Client_freeStrList(ref IntPtr allIds, ulong totalIds);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_connectByConnectionMode(IntPtr client, string serverIp, int serverPort, AlsonClientConnectionMode clientConnectionMode, AlsonServerConnectionStatus serverConnectionStatus);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_getServerIp(IntPtr client, out IntPtr serverIp);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_getServerPort(IntPtr client, out int serverPort);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_getServerAddress(IntPtr client, out IntPtr serverAddress);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_destroyServer(IntPtr client);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_updateClock(IntPtr client);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_isConnected(IntPtr client, out int isConnected);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void Client_initLog(string configurationFilePath);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_setHeartbeatTimeout(IntPtr client, int heartbeatTimeout);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_getHeartbeatTimeout(IntPtr client, ref int heartbeatTimeout);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern IntPtr Client_createClassicDeviceController(IntPtr client);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getAllIds(IntPtr deviceParameterManager, ref ulong totalIds, out IntPtr allIds);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern IntPtr Client_createDeviceParameterManager(IntPtr client);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getLanguageType(IntPtr deviceParameterManager, out IntPtr languageType);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_setLanguageType(IntPtr deviceParameterManager, string languageType);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getCurrent(IntPtr deviceParameterManager, out AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_saveCurrent(IntPtr deviceParameterManager);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_setDefault(IntPtr deviceParameterManager);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_cloneCurrent(IntPtr deviceParameterManager, string id, out AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_loadCurrent(IntPtr deviceParameterManager, string id, out AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_switchCurrent(IntPtr deviceParameterManager, string id, out AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_cloneAndSwitchCurrent(IntPtr deviceParameterManager, string id, out AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_deleteCurrentAndSwitchToDefault(IntPtr deviceParameterManager, out AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_updateCurrentIntegerValue(IntPtr manager, string id, int val);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_updateCurrentEnumerationValue(IntPtr manager, string id, string val);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_updateCurrentFloatValue(IntPtr manager, string id, float val);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_updateCurrentBooleanValue(IntPtr manager, string id, int val);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_addArrayElementForCurrent(IntPtr manager, string id);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getEnumerationParameterNode(IntPtr manager, out IntPtr enumerationParameterNode, string key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getFloatParameterNode(IntPtr manager, out IntPtr floatParameterNode, string key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_updateCurrentStringValue(IntPtr deviceParameterManager, string key, string value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_deleteArrayElementFromCurrent(IntPtr deviceParameterManager, string arrayKey, int index);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_resetCurrentValueByKey(IntPtr deviceParameterManager, string key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void DeviceParameterManager_destructor(IntPtr client);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_resetCurrentValue(IntPtr manager);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getIntegerParameterNode(IntPtr manager, out IntPtr integerParameterNode, string key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getArrayParameterNode(IntPtr manager, out IntPtr arrayParameterNode, string key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int DeviceParameterManager_getBooleanParameterNode(IntPtr manager, out IntPtr booleanParameterNode, string key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void FloatParameterNode_destructor(IntPtr floatParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getKey(IntPtr floatParameterNode, out IntPtr key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getName(IntPtr floatParameterNode, out IntPtr name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getDescription(IntPtr floatParameterNode, out IntPtr description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getVisibility(IntPtr floatParameterNode, out AlsonParameterVisibility key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getType(IntPtr floatParameterNode, out AlsonParameterType key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_resetValue(IntPtr floatParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getValue(IntPtr floatParameterNode, out float value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_setValue(IntPtr floatParameterNode, float value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getDefaultValue(IntPtr floatParameterNode, out float value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getMaxValue(IntPtr floatParameterNode, out float value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int FloatParameterNode_getMinValue(IntPtr floatParameterNode, float value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getKey(IntPtr enumerationParameterNode, out IntPtr key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getName(IntPtr enumerationParameterNode, out IntPtr name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getDescription(IntPtr enumerationParameterNode, out IntPtr description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getVisibility(IntPtr enumerationParameterNode, out AlsonParameterVisibility key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getType(IntPtr enumerationParameterNode, out AlsonParameterType key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_resetValue(IntPtr enumerationParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_destructor(IntPtr enumerationParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getDefaultValue(IntPtr enumerationParameterNode, out IntPtr value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_getValue(IntPtr enumerationParameterNode, out IntPtr value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int EnumerationParameterNode_setValue(IntPtr enumerationParameterNode, string value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getKey(IntPtr booleanParameterNode, out IntPtr key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getName(IntPtr booleanParameterNode, out IntPtr name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getDescription(IntPtr booleanParameterNode, out IntPtr description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getVisibility(IntPtr booleanParameterNode, out AlsonParameterVisibility key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getType(IntPtr booleanParameterNode, out AlsonParameterType key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_resetValue(IntPtr booleanParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void BooleanParameterNode_destructor(IntPtr booleanParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getDefaultValue(IntPtr booleanParameterNode, ref int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_setValue(IntPtr booleanParameterNode, int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int BooleanParameterNode_getValue(IntPtr booleanParameterNode, ref int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getKey(IntPtr integerParameterNode, out IntPtr key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getName(IntPtr integerParameterNode, out IntPtr name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getDescription(IntPtr integerParameterNode, out IntPtr description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getVisibility(IntPtr integerParameterNode, out AlsonParameterVisibility key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getType(IntPtr integerParameterNode, out AlsonParameterType key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_resetValue(IntPtr integerParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getDefaultValue(IntPtr integerParameterNode, ref int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_destructor(IntPtr integerParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getMaxValue(IntPtr integerParameterNode, ref int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getMinValue(IntPtr integerParameterNode, ref int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_setValue(IntPtr integerParameterNode, int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int IntegerParameterNode_getValue(IntPtr integerParameterNode, ref int value);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getKey(IntPtr arrayParameterNode, out IntPtr key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getName(IntPtr arrayParameterNode, out IntPtr name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getDescription(IntPtr arrayParameterNode, out IntPtr description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getVisibility(IntPtr arrayParameterNode, out AlsonParameterVisibility key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getType(IntPtr arrayParameterNode, out AlsonParameterType key);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_resetValue(IntPtr arrayParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_destructor(IntPtr arrayParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getCapacity(IntPtr arrayParameterNode, ref int capacity);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_getSize(IntPtr arrayParameterNode, ref int size);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_deleteElementByIndex(IntPtr arrayParameterNode, int index);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ArrayParameterNode_addElement(IntPtr arrayParameterNode);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void AlsonDeviceParameter_destructor(ref AlsonDeviceParameter deviceParameter);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern AlsonDeviceParameter AlsonDeviceParameter_constructor();
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_setDeviceExceptionEventCaller(IntPtr classicDeviceController, CallbackDelegate caller);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_open(IntPtr classicDeviceController);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_isOpen(IntPtr classicDeviceController);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_close(IntPtr classicDeviceController);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern AlsonDeviceInfo AlsonDeviceInfo_construct();
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void AlsonDeviceInfo_destruct(ref AlsonDeviceInfo alsonDeviceInfo);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_grabPointCloud(IntPtr classicDeviceController, out AlsonPointCloud pointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_grabTextureImage(IntPtr classicDeviceController, out StructAlsonMat alsonMat);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_grabSourceImages(IntPtr classicDeviceController, ref ulong totalImages, ref IntPtr image);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_pointCloudToDepthImage(IntPtr classicDeviceController, AlsonPointCloud pointCloud, out StructAlsonMat depthImage);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_depthImageToPointCloud(IntPtr classicDeviceController, StructAlsonMat depthImage, out AlsonPointCloud pointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_alignPointCloud(IntPtr classicDeviceController, AlsonPointCloud pointCloud, out AlsonPointCloud alignedPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_alignTextureImage(IntPtr classicDeviceController, StructAlsonMat textureImage, out StructAlsonMat remapTextureImage);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_addRGBForPointCloud(IntPtr classicDeviceController, AlsonPointCloud pointCloud, StructAlsonMat textureImage, out AlsonPointCloud rgbPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_addRGBAndNormalForPointCloud(IntPtr classicDeviceController, AlsonPointCloud pointCloud, StructAlsonMat textureImage, float radiusSearch, int totalThreads, out AlsonPointCloud rgbNormalPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_getDeviceInfo(IntPtr classicDeviceController, out AlsonDeviceInfo deviceInfo);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_captureSourceImage(IntPtr classicDeviceController, int isLatest, ref ulong totalImages, ref IntPtr images);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_captureTextureImage(IntPtr classicDeviceController, int isLatest, ref ulong totalImages, ref IntPtr images);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_XYZToUV(IntPtr classicDeviceController, float x, float y, float z, out AlsonPointUV pointUV);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_pointXYZToUV(IntPtr classicDeviceController, AlsonPointXYZ pointXYZ, out AlsonPointUV pointUV);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_createClassicDeviceUtil(IntPtr classicDeviceController, out IntPtr classicDeviceUtil);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern AlsonPointCloud AlsonPointCloud_construct();
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void AlsonPointCloud_save(AlsonPointCloud pointCloud, string path);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_destruct(AlsonPointCloud pointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern AlsonPointCloud AlsonPointCloud_create(int width, int height, AlsonPointType pointType);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern AlsonPointCloud AlsonPointCloud_load(string filename);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_size(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern AlsonPointCloud AlsonPointCloud_clone(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern AlsonPointCloud AlsonPointCloud_createByData(int width, int height, AlsonPointType pointType, IntPtr data);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getElementSize(AlsonPointCloud alsonPointCloud, AlsonPointType alsonPointType);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getXPos(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getYPos(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getZPos(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getRPos(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getGPos(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int AlsonPointCloud_getBPos(AlsonPointCloud alsonPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void AlsonMat_save(StructAlsonMat alsonMat, string path);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void AlsonMat_load(string filename, out StructAlsonMat alsonMat);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void AlsonMat_destructList(ref IntPtr alsonMatList, ulong length);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern StructAlsonMat AlsonMat_construct();
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern StructAlsonMat AlsonMat_create(int rows, int cols, int type);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern StructAlsonMat AlsonMat_createByData(int rows, int cols, int type, IntPtr data);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern StructAlsonMat AlsonMat_setData(IntPtr data);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void AlsonMat_destruct(ref StructAlsonMat alsonMat);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_scan(IntPtr classicDeviceController, int isDepthMode, out StructAlsonMat data);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceController_getDeviceIntrinsics(IntPtr classicDeviceController, out StructAlsonMat mat);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_setDisconnectedByExceptionCaller(IntPtr client, CallbackDelegate callback);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void Client_destructor(IntPtr client);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int Client_disconnect(IntPtr client);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern void ClassicDeviceController_destructor(IntPtr classicDeviceController);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_load(string filename, out IntPtr classicDeviceUtil);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_save(IntPtr classicDeviceUtil, string filename);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_addRGBForPointCloud(IntPtr classicDeviceUtil, AlsonPointCloud pointCloud, StructAlsonMat textureImage, out AlsonPointCloud rgbPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_addRGBAndNormalForPointCloud(IntPtr classicDeviceUtil, AlsonPointCloud pointCloud, StructAlsonMat textureImage, float radiusSearch, int totalThreads, out AlsonPointCloud rgbNormalPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_alignPointCloud(IntPtr classicDeviceUtil, AlsonPointCloud pointCloud, out AlsonPointCloud alignedPointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_depthImageToPointCloud(IntPtr classicDeviceUtil, StructAlsonMat depthImage, out AlsonPointCloud pointCloud);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_pointCloudToDepthImage(IntPtr classicDeviceUtil, AlsonPointCloud pointCloud, out StructAlsonMat depthImage);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_alignTextureImage(IntPtr classicDeviceUtil, StructAlsonMat textureImage, out StructAlsonMat remapTextureImage);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_pointXYZToUV(IntPtr classicDeviceUtil, AlsonPointXYZ pointXYZ, out AlsonPointUV pointUV);
+
+    [DllImport("alson_classic_c_client.dll")]
+    public static extern int ClassicDeviceUtil_XYZToUV(IntPtr classicDeviceUtil, float x, float y, float z, out AlsonPointUV pointUV);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_getServerNetworkCardInfo(IntPtr serverInfo, out IntPtr networkCardInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_setServerNetworkCardInfo(IntPtr serverInfo, IntPtr serverNetworkCardInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_getClientNetworkCardInfo(IntPtr serverInfo, out IntPtr networkCardInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_setClientNetworkCardInfo(IntPtr serverInfo, IntPtr networkCardInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_getDeviceInfo(IntPtr serverInfo, out IntPtr deviceInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_setDeviceInfo(IntPtr serverInfo, IntPtr deviceInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_getServerConnectionStatus(IntPtr serverInfo, out AlsonServerConnectionStatus serverConnectionStatus);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_setServerConnectionStatus(IntPtr serverInfo, AlsonServerConnectionStatus serverConnectionStatus);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_isConnected(IntPtr serverInfo, out int isConnected);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_setConnected(IntPtr serverInfo, int isConnected);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_clone(IntPtr serverInfo, out IntPtr cloneServerInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int ServerInfo_copyTo(IntPtr serverInfo, out IntPtr cloneToServerInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void AlsonNetworkCardInfo_destructor(IntPtr networkCardInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getMacAddress(IntPtr networkCardInfo, out IntPtr macAddress);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setMacAddress(IntPtr networkCardInfo, string macAddress);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getName(IntPtr networkCardInfo, out IntPtr name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setName(IntPtr networkCardInfo, string name);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getDescription(IntPtr networkCardInfo, out IntPtr description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setDescription(IntPtr networkCardInfo, string description);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getIp(IntPtr networkCardInfo, out IntPtr ip);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setIp(IntPtr networkCardInfo, string ip);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getBindPort(IntPtr networkCardInfo, ref uint bindPort);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setBindPort(IntPtr networkCardInfo, uint bindPort);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getSubnetMask(IntPtr networkCardInfo, out IntPtr subnetMask);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setSubnetMask(IntPtr networkCardInfo, string subnetMask);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_getGateway(IntPtr networkCardInfo, out IntPtr gateway);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonNetworkCardInfo_setGateway(IntPtr networkCardInfo, string gateway);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern void AlsonDeviceInfo_destructor(IntPtr deviceInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getDeviceSerialNumber(IntPtr deviceInfo, out IntPtr deviceSerialNumber);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setDeviceSerialNumber(IntPtr deviceInfo, string deviceSerialNumber);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getDeviceSeries(IntPtr deviceInfo, out IntPtr deviceSeries);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setDeviceSeries(IntPtr deviceInfo, string deviceSeries);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getDeviceType(IntPtr deviceInfo, out IntPtr deviceType);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setDeviceType(IntPtr deviceInfo, string deviceType);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getShortDeviceType(IntPtr deviceInfo, out IntPtr shortDeviceType);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setShortDeviceType(IntPtr deviceInfo, string shortDeviceType);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getCustomDeviceName(IntPtr deviceInfo, out IntPtr customDeviceName);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setCustomDeviceName(IntPtr deviceInfo, string customDeviceName);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getSoftwareVersion(IntPtr deviceInfo, out IntPtr softwareVersion);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setSoftwareVersion(IntPtr deviceInfo, string softwareVersion);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getHardwareVersion(IntPtr deviceInfo, out IntPtr hardwareVersion);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setHardwareVersion(IntPtr deviceInfo, string hardwareVersion);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_getDriverVersion(IntPtr deviceInfo, out IntPtr driverVersion);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_setDriverVersion(IntPtr deviceInfo, string driverVersion);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_clone(IntPtr deviceInfo, out IntPtr cloneDeviceInfo);
+
+    [DllImport("alson_communication_c_client.dll")]
+    public static extern int AlsonDeviceInfo_copyTo(IntPtr deviceInfo, out IntPtr cloneToDeviceInfo);
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

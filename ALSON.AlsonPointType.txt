@@ -1,0 +1,23 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+namespace ALSON;
+
+public enum AlsonPointType
+{
+    UNKNOWN,
+    ALSON_POINT_XYZ,
+    ALSON_POINT_XYZI,
+    ALSON_POINT_XYZRGB,
+    ALSON_POINT_XYZI_NORMAL,
+    ALSON_POINT_XYZRGB_NORMAL
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

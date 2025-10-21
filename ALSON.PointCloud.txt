@@ -1,0 +1,154 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+
+namespace ALSON;
+
+public class PointCloud
+{
+    private AlsonPointCloud m_pointCloud;
+
+    public PointCloud()
+    {
+        m_pointCloud = AlsonSDKSharp.AlsonPointCloud_construct();
+    }
+
+    public PointCloud(AlsonPointCloud pc)
+    {
+        m_pointCloud = pc;
+    }
+
+    ~PointCloud()
+    {
+        AlsonSDKSharp.AlsonPointCloud_destruct(m_pointCloud);
+    }
+
+    public void save(string path)
+    {
+        try
+        {
+            AlsonSDKSharp.AlsonPointCloud_save(m_pointCloud, path);
+        }
+        catch (Exception ex)
+        {
+            throw new ClientException("save point cloud failed.\n Exception: " + ex.ToString());
+        }
+    }
+
+    public static PointCloud create(int width, int height, AlsonPointType pointType)
+    {
+        return new PointCloud
+        {
+            m_pointCloud = AlsonSDKSharp.AlsonPointCloud_create(width, height, pointType)
+        };
+    }
+
+    public static PointCloud load(string filename)
+    {
+        PointCloud pointCloud = new PointCloud();
+        try
+        {
+            pointCloud.m_pointCloud = AlsonSDKSharp.AlsonPointCloud_load(filename);
+        }
+        catch (Exception ex)
+        {
+            throw new ClientException("load point cloud failed.\n Exception: " + ex.ToString());
+        }
+
+        if (pointCloud.m_pointCloud.data == IntPtr.Zero)
+        {
+            throw new ClientException("load point cloud failed");
+        }
+
+        return pointCloud;
+    }
+
+    public int size()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_size(m_pointCloud);
+    }
+
+    public PointCloud clone()
+    {
+        AlsonSDKSharp.AlsonPointCloud_construct();
+        return new PointCloud(AlsonSDKSharp.AlsonPointCloud_clone(m_pointCloud));
+    }
+
+    public static PointCloud create(int width, int height, AlsonPointType pointType, IntPtr data)
+    {
+        return new PointCloud
+        {
+            m_pointCloud = AlsonSDKSharp.AlsonPointCloud_createByData(width, height, pointType, data)
+        };
+    }
+
+    private int getElementSize(AlsonPointType alsonPointType)
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getElementSize(m_pointCloud, alsonPointType);
+    }
+
+    public int getXPos()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getXPos(m_pointCloud);
+    }
+
+    public int getYPos()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getYPos(m_pointCloud);
+    }
+
+    public int getZPos()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getZPos(m_pointCloud);
+    }
+
+    public int getRPos()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getZPos(m_pointCloud);
+    }
+
+    public int getGPos()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getGPos(m_pointCloud);
+    }
+
+    public int getBPos()
+    {
+        return AlsonSDKSharp.AlsonPointCloud_getBPos(m_pointCloud);
+    }
+
+    public int getWidth()
+    {
+        return m_pointCloud.width;
+    }
+
+    public int getHeight()
+    {
+        return m_pointCloud.height;
+    }
+
+    public int getElementSize()
+    {
+        return m_pointCloud.elementSize;
+    }
+
+    public AlsonPointType getType()
+    {
+        return m_pointCloud.type;
+    }
+
+    public IntPtr getData()
+    {
+        return m_pointCloud.data;
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

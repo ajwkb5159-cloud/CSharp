@@ -1,0 +1,187 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class NetworkCardInfo
+{
+    private IntPtr m_networkCardInfoPtr = IntPtr.Zero;
+
+    public NetworkCardInfo()
+    {
+    }
+
+    public NetworkCardInfo(IntPtr networkCardInfoPtr)
+    {
+        m_networkCardInfoPtr = networkCardInfoPtr;
+    }
+
+    ~NetworkCardInfo()
+    {
+        AlsonSDKSharp.AlsonNetworkCardInfo_destructor(m_networkCardInfoPtr);
+    }
+
+    public IntPtr getNetworkCardInfoPtr()
+    {
+        return m_networkCardInfoPtr;
+    }
+
+    public string getMacAddress()
+    {
+        IntPtr macAddress = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getMacAddress(m_networkCardInfoPtr, out macAddress);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getMacAddress failed");
+        }
+
+        return Marshal.PtrToStringAnsi(macAddress);
+    }
+
+    public string getIp()
+    {
+        IntPtr ip = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getIp(m_networkCardInfoPtr, out ip);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getIp failed");
+        }
+
+        return Marshal.PtrToStringAnsi(ip);
+    }
+
+    public void setIp(string ip)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setIp(m_networkCardInfoPtr, ip);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setIp failed");
+        }
+    }
+
+    public void setMacAddress(string macAddress)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setMacAddress(m_networkCardInfoPtr, macAddress);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setMacAddress failed");
+        }
+    }
+
+    public string getName()
+    {
+        IntPtr name = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getName(m_networkCardInfoPtr, out name);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getName failed");
+        }
+
+        return Marshal.PtrToStringAnsi(name);
+    }
+
+    public void setName(string name)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setName(m_networkCardInfoPtr, name);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setName failed");
+        }
+    }
+
+    public string getDescription()
+    {
+        IntPtr description = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getDescription(m_networkCardInfoPtr, out description);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getDescription failed");
+        }
+
+        return Marshal.PtrToStringAnsi(description);
+    }
+
+    public void setDescription(string description)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setDescription(m_networkCardInfoPtr, description);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setDescription failed");
+        }
+    }
+
+    public int getBindPort()
+    {
+        uint bindPort = 0u;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getBindPort(m_networkCardInfoPtr, ref bindPort);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getBindPort failed");
+        }
+
+        return (int)bindPort;
+    }
+
+    public void setBindPort(int port)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setBindPort(m_networkCardInfoPtr, (uint)port);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setBindPort failed");
+        }
+    }
+
+    public string getSubnetMask()
+    {
+        IntPtr subnetMask = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getSubnetMask(m_networkCardInfoPtr, out subnetMask);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getDescription failed");
+        }
+
+        return Marshal.PtrToStringAnsi(subnetMask);
+    }
+
+    public void setSubnetMask(string subnetMask)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setSubnetMask(m_networkCardInfoPtr, subnetMask);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setDescription failed");
+        }
+    }
+
+    public string getGateway()
+    {
+        IntPtr gateway = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_getGateway(m_networkCardInfoPtr, out gateway);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_getGateway failed");
+        }
+
+        return Marshal.PtrToStringAnsi(gateway);
+    }
+
+    public void setGateway(string gateway)
+    {
+        int num = AlsonSDKSharp.AlsonNetworkCardInfo_setGateway(m_networkCardInfoPtr, gateway);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonNetworkCardInfo_setGateway failed");
+        }
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

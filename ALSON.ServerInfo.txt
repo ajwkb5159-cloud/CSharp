@@ -1,0 +1,166 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+
+namespace ALSON;
+
+public class ServerInfo
+{
+    private IntPtr m_serverInfo = IntPtr.Zero;
+
+    private ServerInfo()
+    {
+    }
+
+    public ServerInfo(IntPtr serverInfo)
+    {
+        m_serverInfo = serverInfo;
+    }
+
+    public NetworkCardInfo getServerNetworkCardInfo()
+    {
+        IntPtr networkCardInfo = IntPtr.Zero;
+        int num = AlsonSDKSharp.ServerInfo_getServerNetworkCardInfo(m_serverInfo, out networkCardInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_getServerNetworkCardInfo falied");
+        }
+
+        return new NetworkCardInfo(networkCardInfo);
+    }
+
+    public void setServerNetworkCardInfo(NetworkCardInfo serverNetworkCardInfo)
+    {
+        IntPtr networkCardInfoPtr = serverNetworkCardInfo.getNetworkCardInfoPtr();
+        int num = AlsonSDKSharp.ServerInfo_setServerNetworkCardInfo(m_serverInfo, networkCardInfoPtr);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_setServerNetworkCardInfo falied");
+        }
+    }
+
+    public NetworkCardInfo getClientNetworkCardInfo()
+    {
+        IntPtr networkCardInfo = IntPtr.Zero;
+        int num = AlsonSDKSharp.ServerInfo_getClientNetworkCardInfo(m_serverInfo, out networkCardInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_getClientNetworkCardInfo falied");
+        }
+
+        return new NetworkCardInfo(networkCardInfo);
+    }
+
+    public void setClientNetworkCardInfo(NetworkCardInfo clientNetworkCardInfo)
+    {
+        IntPtr networkCardInfoPtr = clientNetworkCardInfo.getNetworkCardInfoPtr();
+        int num = AlsonSDKSharp.ServerInfo_setClientNetworkCardInfo(m_serverInfo, networkCardInfoPtr);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_setClientNetworkCardInfo falied");
+        }
+    }
+
+    public DeviceInfo getDeviceInfo()
+    {
+        IntPtr deviceInfo = IntPtr.Zero;
+        int num = AlsonSDKSharp.ServerInfo_getDeviceInfo(m_serverInfo, out deviceInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_getDeviceInfo falied");
+        }
+
+        return new DeviceInfo(deviceInfo);
+    }
+
+    public void setDeviceInfo(DeviceInfo deviceInfo)
+    {
+        IntPtr deviceInfoPtr = deviceInfo.getDeviceInfoPtr();
+        int num = AlsonSDKSharp.ServerInfo_setDeviceInfo(m_serverInfo, deviceInfoPtr);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_setDeviceInfo falied");
+        }
+    }
+
+    public AlsonServerConnectionStatus getServerConnectionStatus()
+    {
+        AlsonServerConnectionStatus serverConnectionStatus;
+        int num = AlsonSDKSharp.ServerInfo_getServerConnectionStatus(m_serverInfo, out serverConnectionStatus);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_getServerConnectionStatus falied");
+        }
+
+        return serverConnectionStatus;
+    }
+
+    public void setServerConnectionStatus(AlsonServerConnectionStatus connectionStatus)
+    {
+        int num = AlsonSDKSharp.ServerInfo_setServerConnectionStatus(m_serverInfo, connectionStatus);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_setServerConnectionStatus falied");
+        }
+    }
+
+    public bool isConnected()
+    {
+        int num = 0;
+        int num2 = AlsonSDKSharp.ServerInfo_isConnected(m_serverInfo, out num);
+        if (num2 != 0)
+        {
+            throw new ClientException(num2, "ServerInfo_isConnected falied");
+        }
+
+        if (num == 0)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public void setConnected(bool isConnected)
+    {
+        int num = 1;
+        if (!isConnected)
+        {
+            num = 0;
+        }
+
+        int num2 = AlsonSDKSharp.ServerInfo_setConnected(m_serverInfo, num);
+        if (num2 != 0)
+        {
+            throw new ClientException(num2, "ServerInfo_setConnected falied");
+        }
+    }
+
+    public void clone(out IntPtr cloneServerInfo)
+    {
+        int num = AlsonSDKSharp.ServerInfo_clone(m_serverInfo, out cloneServerInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_isConnected falied");
+        }
+    }
+
+    public void copyTo(out IntPtr cloneToServerInfo)
+    {
+        int num = AlsonSDKSharp.ServerInfo_copyTo(m_serverInfo, out cloneToServerInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ServerInfo_copyTo falied");
+        }
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

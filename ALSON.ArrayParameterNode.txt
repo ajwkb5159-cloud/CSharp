@@ -1,0 +1,142 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class ArrayParameterNode
+{
+    private IntPtr m_arrayParameterNode = IntPtr.Zero;
+
+    public ArrayParameterNode(IntPtr node)
+    {
+        m_arrayParameterNode = node;
+    }
+
+    ~ArrayParameterNode()
+    {
+        AlsonSDKSharp.ArrayParameterNode_destructor(m_arrayParameterNode);
+    }
+
+    public string getKey()
+    {
+        IntPtr key = IntPtr.Zero;
+        int num = AlsonSDKSharp.ArrayParameterNode_getKey(m_arrayParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getKey failed");
+        }
+
+        return Marshal.PtrToStringAnsi(key);
+    }
+
+    public string getName()
+    {
+        IntPtr name = IntPtr.Zero;
+        int num = AlsonSDKSharp.ArrayParameterNode_getName(m_arrayParameterNode, out name);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getName failed");
+        }
+
+        return Marshal.PtrToStringAnsi(name);
+    }
+
+    public string getDescription()
+    {
+        IntPtr description = IntPtr.Zero;
+        int num = AlsonSDKSharp.ArrayParameterNode_getDescription(m_arrayParameterNode, out description);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getDescription failed");
+        }
+
+        return Marshal.PtrToStringAnsi(description);
+    }
+
+    public AlsonParameterVisibility getVisibility()
+    {
+        AlsonParameterVisibility key = AlsonParameterVisibility.BEGINNER;
+        int num = AlsonSDKSharp.ArrayParameterNode_getVisibility(m_arrayParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getVisibility failed");
+        }
+
+        return key;
+    }
+
+    public AlsonParameterType getType()
+    {
+        AlsonParameterType key = AlsonParameterType.BOOLEAN;
+        int num = AlsonSDKSharp.ArrayParameterNode_getType(m_arrayParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getType failed");
+        }
+
+        return key;
+    }
+
+    public void resetValue()
+    {
+        int num = AlsonSDKSharp.ArrayParameterNode_resetValue(m_arrayParameterNode);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_resetValue failed");
+        }
+    }
+
+    public int getCapacity()
+    {
+        int capacity = 0;
+        int num = AlsonSDKSharp.ArrayParameterNode_getCapacity(m_arrayParameterNode, ref capacity);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getCapacity failed");
+        }
+
+        return capacity;
+    }
+
+    public int getSize()
+    {
+        int size = 0;
+        int num = AlsonSDKSharp.ArrayParameterNode_getSize(m_arrayParameterNode, ref size);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_getSize failed");
+        }
+
+        return size;
+    }
+
+    public void addElement()
+    {
+        int num = AlsonSDKSharp.ArrayParameterNode_addElement(m_arrayParameterNode);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_addElement failed");
+        }
+    }
+
+    public void deleteElementByIndex(int index)
+    {
+        int num = AlsonSDKSharp.ArrayParameterNode_deleteElementByIndex(m_arrayParameterNode, index);
+        if (num != 0)
+        {
+            throw new ClientException(num, "ArrayParameterNode_deleteElementByIndex failed");
+        }
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

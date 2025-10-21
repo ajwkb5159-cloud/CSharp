@@ -1,0 +1,157 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class FloatParameterNode
+{
+    private IntPtr m_floatParameterNode = IntPtr.Zero;
+
+    public FloatParameterNode(IntPtr node)
+    {
+        m_floatParameterNode = node;
+    }
+
+    ~FloatParameterNode()
+    {
+        AlsonSDKSharp.FloatParameterNode_destructor(m_floatParameterNode);
+    }
+
+    public string getKey()
+    {
+        IntPtr key = IntPtr.Zero;
+        int num = AlsonSDKSharp.FloatParameterNode_getKey(m_floatParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getKey failed");
+        }
+
+        return Marshal.PtrToStringAnsi(key);
+    }
+
+    public string getName()
+    {
+        IntPtr name = IntPtr.Zero;
+        int num = AlsonSDKSharp.FloatParameterNode_getName(m_floatParameterNode, out name);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getName failed");
+        }
+
+        return Marshal.PtrToStringAnsi(name);
+    }
+
+    public string getDescription()
+    {
+        IntPtr description = IntPtr.Zero;
+        int num = AlsonSDKSharp.FloatParameterNode_getDescription(m_floatParameterNode, out description);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getDescription failed");
+        }
+
+        return Marshal.PtrToStringAnsi(description);
+    }
+
+    public AlsonParameterVisibility getVisibility()
+    {
+        AlsonParameterVisibility key = AlsonParameterVisibility.BEGINNER;
+        int num = AlsonSDKSharp.FloatParameterNode_getVisibility(m_floatParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getVisibility failed");
+        }
+
+        return key;
+    }
+
+    public AlsonParameterType getType()
+    {
+        AlsonParameterType key = AlsonParameterType.BOOLEAN;
+        int num = AlsonSDKSharp.FloatParameterNode_getType(m_floatParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getType failed");
+        }
+
+        return key;
+    }
+
+    public void resetValue()
+    {
+        int num = AlsonSDKSharp.FloatParameterNode_resetValue(m_floatParameterNode);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_resetValue failed");
+        }
+    }
+
+    public float getDefaultValue()
+    {
+        float value = 0f;
+        int num = AlsonSDKSharp.FloatParameterNode_getDefaultValue(m_floatParameterNode, out value);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getDefaultValue failed");
+        }
+
+        return value;
+    }
+
+    public void setValue(float val)
+    {
+        int num = AlsonSDKSharp.FloatParameterNode_setValue(m_floatParameterNode, val);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_setValue failed. value: " + val);
+        }
+    }
+
+    public float getValue()
+    {
+        float value = 0f;
+        int num = AlsonSDKSharp.FloatParameterNode_getValue(m_floatParameterNode, out value);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getValue failed");
+        }
+
+        return value;
+    }
+
+    public float getMaxValue()
+    {
+        float value = 0f;
+        int num = AlsonSDKSharp.FloatParameterNode_getMaxValue(m_floatParameterNode, out value);
+        if (num != 0)
+        {
+            throw new ClientException(num, "FloatParameterNode_getMaxValue failed");
+        }
+
+        return value;
+    }
+
+    public float getMinValue()
+    {
+        float num = 0f;
+        int num2 = AlsonSDKSharp.FloatParameterNode_getMinValue(m_floatParameterNode, num);
+        if (num2 != 0)
+        {
+            throw new ClientException(num2, "FloatParameterNode_getMinValue failed");
+        }
+
+        return num;
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

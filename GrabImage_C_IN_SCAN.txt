@@ -1,0 +1,94 @@
+// std
+#include <iostream>
+
+// alson
+#include <alson/classic_client.h>
+
+
+int main(int argc, char** argv) {
+    try {
+        // 开启客户端日志，需要指定日志配置文件。
+        ALSON::Client::initLog("../../../LogConfig-Client.yaml");
+
+        // 检测所有服务端（即可用的设备），并获取其中第一个服务端的信息。
+        std::vector<ALSON::ServerInfo> serverInfoList = ALSON::Client::discovery();
+        if (serverInfoList.empty()) {
+            std::cerr << "can not find any server or device" << std::endl;
+            return -1;
+        }
+        ALSON::ServerInfo serverInfo = serverInfoList.front();
+
+        // 构造客户端并建立通信连接
+        ALSON::Client client;
+        client.connect(serverInfo.getServerNetworkCardInfo().getIp(), serverInfo.getServerNetworkCardInfo().getBindPort());
+        std::cout << "is connected: " << client.isConnected() << std::endl;
+
+        // 心跳时间通常设置为 2000ms 至 3000ms。在开发调试过程中，可适当设置大些。
+        // 如果心跳时间很大，那么当通信意外断开时，客户端和服务端都需要经历很长的时间才能感知到。
+        // 在此期间，客户端将阻塞您的进程，服务端不能被新的客户端连接。
+        client.setHeartbeatTimeout(3000);
+
+        // 创建设备控制器对象
+        ALSON::ClassicDeviceController deviceController = client.createDeviceController<ALSON::ClassicDeviceController>();
+        // 打开设备。注意无论设备是否关闭，在调用 DeviceController 中其他接口之前都必须调用 open 接口。
+        deviceController.open();
+        // 获取参数组管理器
+        ALSON::DeviceParameterManager parameterManager = client.createDeviceParameterManager();
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        /// 获取 IN_SCAN 图像
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+        // 重置参数组，所有参数会恢复成默认值。
+        parameterManager.resetCurrentValue();
+        // 曝光模式设置为 IN_SCAN
+        parameterManager.updateCurrentEnumerationValue("2dParameters.exposureMode", "IN_SCAN");
+        // 设置3d曝光时间
+        parameterManager.updateCurrentIntegerValue("3dParameters.exposureTimeArray[0]", 5000);
+        parameterManager.addArrayElementForCurrent("3dParameters.exposureTimeArray");
+        parameterManager.updateCurrentIntegerValue("3dParameters.exposureTimeArray[1]", 30000);
+        // 曝光时间索引指的是 3d 曝光时间数组中的索引，从 1 开始。指定哪一个曝光就会采集它对应的打光图像。
+        // 设置曝光时间索引为 1，将采集 3d 曝光时间数组中第一组曝光的打光图像。
+        parameterManager.updateCurrentIntegerValue("2dParameters.exposureTimeIndex", 1);
+
+        // 注意：获取 IN_SCAN 图像之前必须执行扫描。
+        deviceController.grabPointCloud();
+
+        // 采集原始图像并保存到本地，原始图像是左相机图像和右相机图像。
+        std::vector<ALSON::AlsonMat> sourceImageList = deviceController.grabSourceImages();
+        sourceImageList[0].save("./GrabTextureImage_C_IN_SCAN_Index1_Left.bmp");
+        sourceImageList[1].save("./GrabTextureImage_C_IN_SCAN_Index1_Right.bmp");
+        // 采集纹理图像保存到本地，纹理图像默认是左相机图像。
+        ALSON::AlsonMat textureImage = deviceController.grabTextureImage();
+        textureImage.save("./GrabTextureImage_C_IN_SCAN_Index1_TextureImage.bmp");
+
+
+        // 设置曝光时间索引为 2，将采集 3d 曝光时间数组中第二组曝光的打光图像。
+        parameterManager.updateCurrentIntegerValue("2dParameters.exposureTimeIndex", 2);
+
+        // 注意：获取 IN_SCAN 图像之前必须执行扫描。
+        deviceController.grabPointCloud();
+
+        // 采集原始图像并保存到本地，原始图像是左相机图像和右相机图像。
+        sourceImageList = deviceController.grabSourceImages();
+        sourceImageList[0].save("./GrabTextureImage_C_IN_SCAN_Index2_Left.bmp");
+        sourceImageList[1].save("./GrabTextureImage_C_IN_SCAN_Index2_Right.bmp");
+        // 采集纹理图像保存到本地，纹理图像默认是左相机图像。
+        textureImage = deviceController.grabTextureImage();
+        textureImage.save("./GrabTextureImage_C_IN_SCAN_Index2_TextureImage.bmp");
+
+
+        // 关闭设备。注意：close 接口一般情况下不需要调用，如果该接口被调用，下次调用 open 接口的时候就会比较耗时。
+        deviceController.close();
+
+        // 如果不再需要连接服务端，请及时调用 disconnect 断开连接。
+        client.disconnect();
+    }
+    catch (ALSON::CommonException& cause) {
+        // API 中的所有接口都有可能抛出异常，请按照这种方式进行捕获。否则异常发生时可能会导致程序崩溃。
+        std::cerr << cause.getStackTrace() << std::endl;
+        return -1;
+    }
+
+    return 0;
+}

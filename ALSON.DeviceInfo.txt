@@ -1,0 +1,225 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+
+namespace ALSON;
+
+public class DeviceInfo
+{
+    private IntPtr m_deviceInfoPtr = IntPtr.Zero;
+
+    private DeviceInfo()
+    {
+    }
+
+    public DeviceInfo(IntPtr deviceInfoPtr)
+    {
+        m_deviceInfoPtr = deviceInfoPtr;
+    }
+
+    ~DeviceInfo()
+    {
+        AlsonSDKSharp.AlsonDeviceInfo_destructor(m_deviceInfoPtr);
+    }
+
+    public IntPtr getDeviceInfoPtr()
+    {
+        return m_deviceInfoPtr;
+    }
+
+    public string getDeviceSerialNumber()
+    {
+        IntPtr deviceSerialNumber = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getDeviceSerialNumber(m_deviceInfoPtr, out deviceSerialNumber);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getDeviceSerialNumber falied");
+        }
+
+        return deviceSerialNumber.ToString();
+    }
+
+    public void setDeviceSerialNumber(string deviceSerialNumber)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setDeviceSerialNumber(m_deviceInfoPtr, deviceSerialNumber);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setDeviceSerialNumber falied");
+        }
+    }
+
+    public string getDeviceSeries()
+    {
+        IntPtr deviceSeries = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getDeviceSeries(m_deviceInfoPtr, out deviceSeries);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getDeviceSeries falied");
+        }
+
+        return deviceSeries.ToString();
+    }
+
+    public void setDeviceSeries(string deviceSerialNumber)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setDeviceSeries(m_deviceInfoPtr, deviceSerialNumber);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setDeviceSeries falied");
+        }
+    }
+
+    public string getDeviceType()
+    {
+        IntPtr deviceType = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getDeviceType(m_deviceInfoPtr, out deviceType);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getDeviceType falied");
+        }
+
+        return deviceType.ToString();
+    }
+
+    public void setDeviceType(string deviceType)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setDeviceType(m_deviceInfoPtr, deviceType);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setDeviceType falied");
+        }
+    }
+
+    public string getShortDeviceType()
+    {
+        IntPtr shortDeviceType = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getShortDeviceType(m_deviceInfoPtr, out shortDeviceType);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getShortDeviceType falied");
+        }
+
+        return shortDeviceType.ToString();
+    }
+
+    public void setShortDeviceType(string shortDeviceType)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setShortDeviceType(m_deviceInfoPtr, shortDeviceType);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setShortDeviceType falied");
+        }
+    }
+
+    public string getCustomDeviceName()
+    {
+        IntPtr customDeviceName = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getCustomDeviceName(m_deviceInfoPtr, out customDeviceName);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getCustomDeviceName falied");
+        }
+
+        return customDeviceName.ToString();
+    }
+
+    public void setCustomDeviceName(string customDeviceName)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setCustomDeviceName(m_deviceInfoPtr, customDeviceName);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setCustomDeviceName falied");
+        }
+    }
+
+    public string getSoftwareVersion()
+    {
+        IntPtr softwareVersion = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getSoftwareVersion(m_deviceInfoPtr, out softwareVersion);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getDeviceSeries falied");
+        }
+
+        return softwareVersion.ToString();
+    }
+
+    public void setSoftwareVersion(string softwareVersion)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setSoftwareVersion(m_deviceInfoPtr, softwareVersion);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setSoftwareVersion falied");
+        }
+    }
+
+    public string getHardwareVersion()
+    {
+        IntPtr hardwareVersion = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getHardwareVersion(m_deviceInfoPtr, out hardwareVersion);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getHardwareVersion falied");
+        }
+
+        return hardwareVersion.ToString();
+    }
+
+    public void setHardwareVersion(string hardwareVersion)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setHardwareVersion(m_deviceInfoPtr, hardwareVersion);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setHardwareVersion falied");
+        }
+    }
+
+    public string getDriverVersion()
+    {
+        IntPtr driverVersion = IntPtr.Zero;
+        int num = AlsonSDKSharp.AlsonDeviceInfo_getDriverVersion(m_deviceInfoPtr, out driverVersion);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_getDriverVersion falied");
+        }
+
+        return driverVersion.ToString();
+    }
+
+    public void setDriverVersion(string driverVersion)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_setDriverVersion(m_deviceInfoPtr, driverVersion);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_setDriverVersion falied");
+        }
+    }
+
+    public void clone(out IntPtr cloneDeviceInfo)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_clone(m_deviceInfoPtr, out cloneDeviceInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_clone falied");
+        }
+    }
+
+    public void copyTo(out IntPtr cloneToDeviceInfo)
+    {
+        int num = AlsonSDKSharp.AlsonDeviceInfo_copyTo(m_deviceInfoPtr, out cloneToDeviceInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "AlsonDeviceInfo_copyTo falied");
+        }
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

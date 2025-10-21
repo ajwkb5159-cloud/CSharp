@@ -1,0 +1,134 @@
+// std
+#include <iostream>
+
+// alson
+#include <alson/classic_client.h>
+
+
+// 客户端事件监听器
+class SimpleClientEventListener : public ALSON::BaseClientEventListener {
+public:
+    void onDisconnectedByException() override {
+        // 当通信异常断开时，该函数会被调用。这里打印一条消息作为演示。
+        // 在实际的工程应用中应该及时向用户反馈，待异常解决后执行重连逻辑。
+        std::cout << "*********************  client exception  *******************" << std::endl;
+    }
+};
+
+// 设备事件监听器
+class SimpleDeviceEventListener : public ALSON::ClassicDeviceEventListener {
+public:
+    void onDeviceException(uint64_t code, const std::string& message) override {
+        // 当硬件出现异常时，该函数会被调用。这里打印一条消息作为演示。
+        // 硬件异常包括相机断开连接、串口断开连接等。
+        // 在实际的工程应用中应该及时向用户反馈，待异常解决后执行重连逻辑。
+        std::cout << "*********************  device exception  *******************" << std::endl;
+    }
+};
+
+
+int main(int argc, char** argv) {
+    try {
+        // 开启客户端日志，需要指定日志配置文件。
+        ALSON::Client::initLog("../../../LogConfig-Client.yaml");
+
+        // 检测所有服务端（即可用的设备），并获取其中第一个服务端的信息。
+        std::vector<ALSON::ServerInfo> serverInfoList = ALSON::Client::discovery();
+        if (serverInfoList.empty()) {
+            std::cerr << "can not find any server or device" << std::endl;
+            return -1;
+        }
+        ALSON::ServerInfo serverInfo = serverInfoList.front();
+
+        // 构造客户端并建立通信连接
+        ALSON::Client client;
+        client.connect(serverInfo.getServerNetworkCardInfo().getIp(), serverInfo.getServerNetworkCardInfo().getBindPort());
+        std::cout << "is connected: " << client.isConnected() << std::endl;
+
+        // 心跳时间通常设置为 2000ms 至 3000ms。在开发调试过程中，可适当设置大些。
+        // 如果心跳时间很大，那么当通信意外断开时，客户端和服务端都需要经历很长的时间才能感知到。
+        // 在此期间，客户端将阻塞您的进程，服务端不能被新的客户端连接。
+        client.setHeartbeatTimeout(3000);
+
+        // 注册客户端事件监听器
+        ALSON::BaseClientEventListenerPtr clientEventListener = std::make_shared<SimpleClientEventListener>();
+        client.setClientEventListener(clientEventListener);
+
+        // 创建设备控制器对象
+        ALSON::ClassicDeviceController deviceController = client.createDeviceController<ALSON::ClassicDeviceController>();
+        // 注册设备事件监听器
+        ALSON::ClassicDeviceEventListenerPtr classicDeviceEventListener = std::make_shared<SimpleDeviceEventListener>();
+        deviceController.setDeviceEventListener(classicDeviceEventListener);
+        // 打开设备。注意无论设备是否关闭，在调用 DeviceController 中其他接口之前都必须调用 open 接口。
+        deviceController.open();
+        // 获取参数组管理器
+        ALSON::DeviceParameterManager parameterManager = client.createDeviceParameterManager();
+
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        /// 使用默认参数扫描点云
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        // 重置参数组，所有参数会恢复成默认值。
+        parameterManager.resetCurrentValue();
+        // 扫描点云并保存
+        ALSON::PointCloud pointCloud = deviceController.grabPointCloud();
+        pointCloud.save("./GrabPointCloud_C_PointCloud_Default.pcd");
+
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        /// 扫描黑色工件
+        /// 扫描黑色工件需要开启大曝光、大增益，开启增强模式，降低解码阈值，同时开启点云去噪消除因参数改变带来的噪点
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        // 设置3D曝光时间。曝光时间最多可以设置五组，多组曝光以融合的方式生成点云。曝光时间越大、曝光次数越多，采集点云耗时越久。
+        parameterManager.updateCurrentIntegerValue("3dParameters.exposureTimeArray[0]", 30000);
+        parameterManager.addArrayElementForCurrent("3dParameters.exposureTimeArray");
+        parameterManager.updateCurrentIntegerValue("3dParameters.exposureTimeArray[1]", 10000);
+        parameterManager.addArrayElementForCurrent("3dParameters.exposureTimeArray");
+        parameterManager.updateCurrentIntegerValue("3dParameters.exposureTimeArray[2]", 3000);
+        // 提高增益。增益越高，点云噪声越多。
+        parameterManager.updateCurrentIntegerValue("3dParameters.gain", 10);
+        // 开启增强模式，可减少黑色工件表面的点云缺失，但会导致点云噪声增加。
+        parameterManager.updateCurrentBooleanValue("3dParameters.enhanceMode", true);
+        // 降低解码阈值，可提升对黑色工件的成像效果，但会导致点云噪声增加。解码阈值默认 8 即可。
+        parameterManager.updateCurrentIntegerValue("3dParameters.decodeThreshold", 4);
+        // 开启点云去噪，可消除大部分点云噪声。
+        parameterManager.updateCurrentBooleanValue("3dParameters.denoiseMode", true);
+        // 扫描点云并保存
+        pointCloud = deviceController.grabPointCloud();
+        pointCloud.save("./GrabPointCloud_C_PointCloud_Black.pcd");
+
+
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        /// 点云美化
+        ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
+        // 开启孔洞填充，可填充点云中存在的细小孔洞，使点云更加完整。填充点云与真实点云之间存在一定的偏差。
+        parameterManager.updateCurrentIntegerValue("3dParameters.holeFilling", 5);
+        // 滤波模式为 OFF 时不对点云做平滑处理；为 LOW、MEDIUM、HIGH、EXTREMELY_HIGH 时平滑效果由弱到强。
+        // 开启滤波模式
+        parameterManager.updateCurrentEnumerationValue("3dParameters.filterMode", "HIGH");
+        // 开启边缘保护，会在目标边缘位置生成更多的点。
+        parameterManager.updateCurrentBooleanValue("3dParameters.edgeProtection", true);
+        // 测量深度范围默认值为设备最佳工作距离范围，上限为设备的最远工作距离，下限为设备的最近工作距离。可根据实际的工作场景设置。
+        // 设置深度范围
+        parameterManager.updateCurrentIntegerValue("3dParameters.depthRange.lowerLimit", 50);
+        parameterManager.updateCurrentIntegerValue("3dParameters.depthRange.upperLimit", 5000);
+
+        // 扫描点云并保存
+        pointCloud = deviceController.grabPointCloud();
+        pointCloud.save("./GrabPointCloud_C_PointCloud_Pretty.pcd");
+
+
+        // 关闭设备。注意：close 接口一般情况下不需要调用，如果该接口被调用，下次调用 open 接口的时候就会比较耗时。
+        deviceController.close();
+
+        // 如果不再需要连接服务端，请及时调用 disconnect 断开连接。
+        client.disconnect();
+    }
+    catch (ALSON::CommonException& cause) {
+        // API 中的所有接口都有可能抛出异常，请按照这种方式进行捕获。否则异常发生时可能会导致程序崩溃.
+        std::cerr << cause.getStackTrace() << std::endl;
+        return -1;
+    }
+
+    return 0;
+}

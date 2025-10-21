@@ -1,0 +1,309 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class DeviceParameterManager
+{
+    private IntPtr m_deviceParameterManager;
+
+    private AlsonDeviceParameter m_alsonDeviceParameter;
+
+    public DeviceParameterManager(IntPtr client)
+    {
+        m_alsonDeviceParameter = AlsonSDKSharp.AlsonDeviceParameter_constructor();
+        m_deviceParameterManager = AlsonSDKSharp.Client_createDeviceParameterManager(client);
+    }
+
+    ~DeviceParameterManager()
+    {
+        AlsonSDKSharp.AlsonDeviceParameter_destructor(ref m_alsonDeviceParameter);
+        AlsonSDKSharp.DeviceParameterManager_destructor(m_deviceParameterManager);
+    }
+
+    public string getLanguageType()
+    {
+        IntPtr languageType = IntPtr.Zero;
+        int num = AlsonSDKSharp.DeviceParameterManager_getLanguageType(m_deviceParameterManager, out languageType);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to DeviceParameterManager_getLanguageType");
+        }
+
+        return Marshal.PtrToStringAnsi(languageType);
+    }
+
+    public void setLanguageType(string languageType)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_setLanguageType(m_deviceParameterManager, languageType);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to DeviceParameterManager_setLanguageType");
+        }
+    }
+
+    public List<string> getAllIds()
+    {
+        ulong totalIds = 0uL;
+        IntPtr allIds = IntPtr.Zero;
+        List<string> list = new List<string>();
+        int num = AlsonSDKSharp.DeviceParameterManager_getAllIds(m_deviceParameterManager, ref totalIds, out allIds);
+        if (num == 0)
+        {
+            for (ulong num2 = 0uL; num2 < totalIds; num2++)
+            {
+                string item = Marshal.PtrToStringAnsi((IntPtr)Marshal.PtrToStructure(allIds, typeof(IntPtr)));
+                list.Add(item);
+                allIds = IntPtr.Add(allIds, 8);
+            }
+
+            return list;
+        }
+
+        throw new ClientException(num, "Failed to obtain all parameter group names");
+    }
+
+    public AlsonDeviceParameter getCurrent()
+    {
+        AlsonDeviceParameter deviceParameter = default(AlsonDeviceParameter);
+        int num = AlsonSDKSharp.DeviceParameterManager_getCurrent(m_deviceParameterManager, out deviceParameter);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to getCurrent");
+        }
+
+        return deviceParameter;
+    }
+
+    public void saveCurrent()
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_saveCurrent(m_deviceParameterManager);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to saveCurrent");
+        }
+    }
+
+    public void setDefault()
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_setDefault(m_deviceParameterManager);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to setDefault");
+        }
+    }
+
+    public AlsonDeviceParameter cloneCurrent(string id)
+    {
+        AlsonDeviceParameter deviceParameter;
+        int num = AlsonSDKSharp.DeviceParameterManager_cloneCurrent(m_deviceParameterManager, id, out deviceParameter);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to cloneCurrent. id: " + id);
+        }
+
+        return deviceParameter;
+    }
+
+    public AlsonDeviceParameter loadCurrent(string id)
+    {
+        AlsonDeviceParameter deviceParameter;
+        int num = AlsonSDKSharp.DeviceParameterManager_loadCurrent(m_deviceParameterManager, id, out deviceParameter);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to loadCurrent. id: " + id);
+        }
+
+        return deviceParameter;
+    }
+
+    public AlsonDeviceParameter switchCurrent(string id)
+    {
+        AlsonDeviceParameter deviceParameter;
+        int num = AlsonSDKSharp.DeviceParameterManager_switchCurrent(m_deviceParameterManager, id, out deviceParameter);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to switchCurrent. id: " + id);
+        }
+
+        return deviceParameter;
+    }
+
+    public AlsonDeviceParameter cloneAndSwitchCurrent(string id)
+    {
+        AlsonDeviceParameter deviceParameter;
+        int num = AlsonSDKSharp.DeviceParameterManager_cloneAndSwitchCurrent(m_deviceParameterManager, id, out deviceParameter);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to cloneAndSwitchCurrent. id: " + id);
+        }
+
+        return deviceParameter;
+    }
+
+    public AlsonDeviceParameter deleteCurrentAndSwitchToDefault()
+    {
+        AlsonDeviceParameter deviceParameter;
+        int num = AlsonSDKSharp.DeviceParameterManager_deleteCurrentAndSwitchToDefault(m_deviceParameterManager, out deviceParameter);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to deleteCurrentAndSwitchToDefault");
+        }
+
+        return deviceParameter;
+    }
+
+    public void updateCurrentIntegerValue(string id, int val)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_updateCurrentIntegerValue(m_deviceParameterManager, id, val);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to update the value of Integer type.id: " + id + " ,value: " + val);
+        }
+    }
+
+    public void updateCurrentEnumerationValue(string id, string val)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_updateCurrentEnumerationValue(m_deviceParameterManager, id, val);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to update the value of Enumeration type.id: " + id + " ,value: " + val);
+        }
+    }
+
+    public void updateCurrentFloatValue(string id, float val)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_updateCurrentFloatValue(m_deviceParameterManager, id, val);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to update the value of float type.id: " + id + " ,value: " + val);
+        }
+    }
+
+    public void updateCurrentBooleanValue(string id, bool val)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_updateCurrentBooleanValue(m_deviceParameterManager, id, Convert.ToInt32(val));
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to update the value of bool type.id: " + id + " ,value: " + val);
+        }
+    }
+
+    public void updateCurrentStringValue(string id, string val)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_updateCurrentStringValue(m_deviceParameterManager, id, val);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to update the value of string type.key: " + id + " ,value: " + val);
+        }
+    }
+
+    public void addArrayElementForCurrent(string id)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_addArrayElementForCurrent(m_deviceParameterManager, id);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Adding elements to the current array failed.id: " + id);
+        }
+    }
+
+    public void resetCurrentValue()
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_resetCurrentValue(m_deviceParameterManager);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to reset the value");
+        }
+    }
+
+    public void deleteArrayElementFromCurrent(string arrayKey, int index)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_deleteArrayElementFromCurrent(m_deviceParameterManager, arrayKey, index);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to delete elements from the current array.arrayKey: " + arrayKey + " ,index: " + index);
+        }
+    }
+
+    public void resetCurrentValue(string key)
+    {
+        int num = AlsonSDKSharp.DeviceParameterManager_resetCurrentValueByKey(m_deviceParameterManager, key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to reset the value of the current field. key: " + key);
+        }
+    }
+
+    public IntegerParameterNode getIntegerParameterNode(string key)
+    {
+        IntPtr integerParameterNode = IntPtr.Zero;
+        int num = AlsonSDKSharp.DeviceParameterManager_getIntegerParameterNode(m_deviceParameterManager, out integerParameterNode, key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "getIntegerParameterNode failed. key: " + key);
+        }
+
+        return new IntegerParameterNode(integerParameterNode);
+    }
+
+    public BooleanParameterNode getBooleanParameterNode(string key)
+    {
+        IntPtr booleanParameterNode = IntPtr.Zero;
+        int num = AlsonSDKSharp.DeviceParameterManager_getBooleanParameterNode(m_deviceParameterManager, out booleanParameterNode, key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "getBooleanParameterNode failed. key: " + key);
+        }
+
+        return new BooleanParameterNode(booleanParameterNode);
+    }
+
+    public EnumerationParameterNode getEnumerationParameterNode(string key)
+    {
+        IntPtr enumerationParameterNode = IntPtr.Zero;
+        int num = AlsonSDKSharp.DeviceParameterManager_getEnumerationParameterNode(m_deviceParameterManager, out enumerationParameterNode, key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "getEnumerationParameterNode failed. key: " + key);
+        }
+
+        return new EnumerationParameterNode(enumerationParameterNode);
+    }
+
+    public FloatParameterNode getFloatParameterNode(string key)
+    {
+        IntPtr floatParameterNode = IntPtr.Zero;
+        int num = AlsonSDKSharp.DeviceParameterManager_getFloatParameterNode(m_deviceParameterManager, out floatParameterNode, key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "getFloatParameterNode failed. key: " + key);
+        }
+
+        return new FloatParameterNode(floatParameterNode);
+    }
+
+    public ArrayParameterNode getArrayParameterNode(string key)
+    {
+        IntPtr arrayParameterNode = IntPtr.Zero;
+        int num = AlsonSDKSharp.DeviceParameterManager_getArrayParameterNode(m_deviceParameterManager, out arrayParameterNode, key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "getArrayParameterNode failed. key: " + key);
+        }
+
+        return new ArrayParameterNode(arrayParameterNode);
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

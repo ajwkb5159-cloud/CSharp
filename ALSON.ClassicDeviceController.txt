@@ -1,0 +1,367 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class ClassicDeviceController
+{
+    private IntPtr m_deviceController = IntPtr.Zero;
+
+    private AlsonDeviceInfo m_deviceInfo;
+
+    public ClassicDeviceController(IntPtr client)
+    {
+        m_deviceInfo = AlsonSDKSharp.AlsonDeviceInfo_construct();
+        m_deviceController = AlsonSDKSharp.Client_createClassicDeviceController(client);
+    }
+
+    ~ClassicDeviceController()
+    {
+        AlsonSDKSharp.AlsonDeviceInfo_destruct(ref m_deviceInfo);
+        AlsonSDKSharp.ClassicDeviceController_destructor(m_deviceController);
+    }
+
+    public void open()
+    {
+        int num = AlsonSDKSharp.ClassicDeviceController_open(m_deviceController);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to open device");
+        }
+    }
+
+    public bool isOpen()
+    {
+        if (AlsonSDKSharp.ClassicDeviceController_isOpen(m_deviceController) == 0)
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    public void close()
+    {
+        int num = AlsonSDKSharp.ClassicDeviceController_close(m_deviceController);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to close device");
+        }
+    }
+
+    public PointCloud grabPointCloud()
+    {
+        AlsonPointCloud pointCloud = AlsonSDKSharp.AlsonPointCloud_construct();
+        int num = AlsonSDKSharp.ClassicDeviceController_grabPointCloud(m_deviceController, out pointCloud);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to grab point cloud");
+        }
+
+        return new PointCloud(pointCloud);
+    }
+
+    public AlsonMat grabTextureImage()
+    {
+        StructAlsonMat alsonMat = AlsonSDKSharp.AlsonMat_construct();
+        int num = AlsonSDKSharp.ClassicDeviceController_grabTextureImage(m_deviceController, out alsonMat);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to grab Texture Image");
+        }
+
+        return new AlsonMat(alsonMat);
+    }
+
+    public AlsonMat pointCloudToDepthImage(PointCloud pointCloud)
+    {
+        StructAlsonMat depthImage = AlsonSDKSharp.AlsonMat_construct();
+        AlsonPointCloud pointCloud2 = AlsonSDKSharp.AlsonPointCloud_construct();
+        pointCloud2.data = pointCloud.getData();
+        pointCloud2.elementSize = pointCloud.getElementSize();
+        pointCloud2.height = pointCloud.getHeight();
+        pointCloud2.width = pointCloud.getWidth();
+        pointCloud2.type = pointCloud.getType();
+        int num = AlsonSDKSharp.ClassicDeviceController_pointCloudToDepthImage(m_deviceController, pointCloud2, out depthImage);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to pointCloudToDepthImage");
+        }
+
+        return new AlsonMat(depthImage);
+    }
+
+    public PointCloud depthImageToPointCloud(AlsonMat depthImage)
+    {
+        AlsonPointCloud pointCloud = AlsonSDKSharp.AlsonPointCloud_construct();
+        StructAlsonMat depthImage2 = AlsonSDKSharp.AlsonMat_construct();
+        depthImage2.channels = depthImage.getChannels();
+        depthImage2.cols = depthImage.getCols();
+        depthImage2.data = depthImage.getData();
+        depthImage2.depth = depthImage.getDepth();
+        depthImage2.elementSize = depthImage.getElementSize();
+        depthImage2.rows = depthImage.getRows();
+        depthImage2.total = depthImage.getTotal();
+        depthImage2.depth = depthImage.getDepth();
+        depthImage2.type = depthImage.getType();
+        int num = AlsonSDKSharp.ClassicDeviceController_depthImageToPointCloud(m_deviceController, depthImage2, out pointCloud);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to depthImageToPointCloud");
+        }
+
+        return new PointCloud(pointCloud);
+    }
+
+    public PointCloud alignPointCloud(PointCloud pointCloud)
+    {
+        AlsonPointCloud alignedPointCloud = AlsonSDKSharp.AlsonPointCloud_construct();
+        AlsonPointCloud pointCloud2 = AlsonSDKSharp.AlsonPointCloud_construct();
+        pointCloud2.data = pointCloud.getData();
+        pointCloud2.elementSize = pointCloud.getElementSize();
+        pointCloud2.height = pointCloud.getHeight();
+        pointCloud2.width = pointCloud.getWidth();
+        pointCloud2.type = pointCloud.getType();
+        int num = AlsonSDKSharp.ClassicDeviceController_alignPointCloud(m_deviceController, pointCloud2, out alignedPointCloud);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to alignPointCloud");
+        }
+
+        return new PointCloud(alignedPointCloud);
+    }
+
+    public AlsonMat alignTextureImage(AlsonMat textureImage)
+    {
+        StructAlsonMat remapTextureImage = AlsonSDKSharp.AlsonMat_construct();
+        StructAlsonMat textureImage2 = AlsonSDKSharp.AlsonMat_construct();
+        textureImage2.channels = textureImage.getChannels();
+        textureImage2.cols = textureImage.getCols();
+        textureImage2.data = textureImage.getData();
+        textureImage2.depth = textureImage.getDepth();
+        textureImage2.elementSize = textureImage.getElementSize();
+        textureImage2.rows = textureImage.getRows();
+        textureImage2.total = textureImage.getTotal();
+        textureImage2.depth = textureImage.getDepth();
+        textureImage2.type = textureImage.getType();
+        int num = AlsonSDKSharp.ClassicDeviceController_alignTextureImage(m_deviceController, textureImage2, out remapTextureImage);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to alignTextureImage");
+        }
+
+        return new AlsonMat(remapTextureImage);
+    }
+
+    public PointCloud addRGBForPointCloud(PointCloud pointCloud, AlsonMat textureImage)
+    {
+        StructAlsonMat textureImage2 = AlsonSDKSharp.AlsonMat_construct();
+        textureImage2.channels = textureImage.getChannels();
+        textureImage2.cols = textureImage.getCols();
+        textureImage2.data = textureImage.getData();
+        textureImage2.depth = textureImage.getDepth();
+        textureImage2.elementSize = textureImage.getElementSize();
+        textureImage2.rows = textureImage.getRows();
+        textureImage2.total = textureImage.getTotal();
+        textureImage2.depth = textureImage.getDepth();
+        textureImage2.type = textureImage.getType();
+        AlsonPointCloud pointCloud2 = AlsonSDKSharp.AlsonPointCloud_construct();
+        pointCloud2.data = pointCloud.getData();
+        pointCloud2.elementSize = pointCloud.getElementSize();
+        pointCloud2.height = pointCloud.getHeight();
+        pointCloud2.width = pointCloud.getWidth();
+        pointCloud2.type = pointCloud.getType();
+        AlsonPointCloud rgbPointCloud = AlsonSDKSharp.AlsonPointCloud_construct();
+        int num = AlsonSDKSharp.ClassicDeviceController_addRGBForPointCloud(m_deviceController, pointCloud2, textureImage2, out rgbPointCloud);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to addRGBForPointCloud");
+        }
+
+        return new PointCloud(rgbPointCloud);
+    }
+
+    public PointCloud addRGBAndNormalForPointCloud(PointCloud pointCloud, AlsonMat textureImage, float radiusSearch, int totalThreads)
+    {
+        AlsonPointCloud rgbNormalPointCloud = AlsonSDKSharp.AlsonPointCloud_construct();
+        StructAlsonMat textureImage2 = AlsonSDKSharp.AlsonMat_construct();
+        textureImage2.channels = textureImage.getChannels();
+        textureImage2.cols = textureImage.getCols();
+        textureImage2.data = textureImage.getData();
+        textureImage2.depth = textureImage.getDepth();
+        textureImage2.elementSize = textureImage.getElementSize();
+        textureImage2.rows = textureImage.getRows();
+        textureImage2.total = textureImage.getTotal();
+        textureImage2.depth = textureImage.getDepth();
+        textureImage2.type = textureImage.getType();
+        AlsonPointCloud pointCloud2 = AlsonSDKSharp.AlsonPointCloud_construct();
+        pointCloud2.data = pointCloud.getData();
+        pointCloud2.elementSize = pointCloud.getElementSize();
+        pointCloud2.height = pointCloud.getHeight();
+        pointCloud2.width = pointCloud.getWidth();
+        pointCloud2.type = pointCloud.getType();
+        int num = AlsonSDKSharp.ClassicDeviceController_addRGBAndNormalForPointCloud(m_deviceController, pointCloud2, textureImage2, radiusSearch, totalThreads, out rgbNormalPointCloud);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to addRGBAndNormalForPointCloud");
+        }
+
+        return new PointCloud(rgbNormalPointCloud);
+    }
+
+    public ClassicDeviceUtil createClassicDeviceUtil()
+    {
+        IntPtr classicDeviceUtil = IntPtr.Zero;
+        int num = AlsonSDKSharp.ClassicDeviceController_createClassicDeviceUtil(m_deviceController, out classicDeviceUtil);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to createClassicDeviceUtil");
+        }
+
+        return new ClassicDeviceUtil(classicDeviceUtil);
+    }
+
+    public AlsonPointUV pointXYZToUV(float x, float y, float z)
+    {
+        AlsonPointUV pointUV = default(AlsonPointUV);
+        int num = AlsonSDKSharp.ClassicDeviceController_XYZToUV(m_deviceController, x, y, z, out pointUV);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to XYZToUV");
+        }
+
+        return pointUV;
+    }
+
+    public AlsonPointUV pointXYZToUV(AlsonPointXYZ pointXYZ)
+    {
+        AlsonPointUV pointUV = default(AlsonPointUV);
+        int num = AlsonSDKSharp.ClassicDeviceController_pointXYZToUV(m_deviceController, pointXYZ, out pointUV);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to pointXYZToUV");
+        }
+
+        return pointUV;
+    }
+
+    public AlsonDeviceInfo getDeviceInfo()
+    {
+        AlsonDeviceInfo deviceInfo = default(AlsonDeviceInfo);
+        int num = AlsonSDKSharp.ClassicDeviceController_getDeviceInfo(m_deviceController, out deviceInfo);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to getDeviceInfo");
+        }
+
+        return deviceInfo;
+    }
+
+    public unsafe List<AlsonMat> captureSourceImage(int isLatest)
+    {
+        List<AlsonMat> list = new List<AlsonMat>();
+        ulong totalImages = 0uL;
+        IntPtr images = IntPtr.Zero;
+        int num = AlsonSDKSharp.ClassicDeviceController_captureSourceImage(m_deviceController, isLatest, ref totalImages, ref images);
+        if (num == 0)
+        {
+            for (ulong num2 = 0uL; num2 < totalImages; num2++)
+            {
+                StructAlsonMat alsonMat = (StructAlsonMat)Marshal.PtrToStructure(images, typeof(StructAlsonMat));
+                images = IntPtr.Add(images, sizeof(StructAlsonMat));
+                AlsonMat item = new AlsonMat(alsonMat);
+                list.Add(item);
+            }
+
+            return list;
+        }
+
+        throw new ClientException(num, "Failed to captureSourceImage");
+    }
+
+    public unsafe List<AlsonMat> grabSourceImages()
+    {
+        List<AlsonMat> list = new List<AlsonMat>();
+        ulong totalImages = 0uL;
+        IntPtr image = IntPtr.Zero;
+        int num = AlsonSDKSharp.ClassicDeviceController_grabSourceImages(m_deviceController, ref totalImages, ref image);
+        if (num == 0)
+        {
+            for (ulong num2 = 0uL; num2 < totalImages; num2++)
+            {
+                StructAlsonMat alsonMat = (StructAlsonMat)Marshal.PtrToStructure(image, typeof(StructAlsonMat));
+                image = IntPtr.Add(image, sizeof(StructAlsonMat));
+                AlsonMat item = new AlsonMat(alsonMat);
+                list.Add(item);
+            }
+
+            return list;
+        }
+
+        throw new ClientException(num, "Failed to grabSourceImages");
+    }
+
+    public unsafe List<AlsonMat> captureTextureImage(int isLatest)
+    {
+        List<AlsonMat> list = new List<AlsonMat>();
+        ulong totalImages = 0uL;
+        IntPtr images = IntPtr.Zero;
+        int num = AlsonSDKSharp.ClassicDeviceController_captureTextureImage(m_deviceController, isLatest, ref totalImages, ref images);
+        if (num == 0)
+        {
+            for (ulong num2 = 0uL; num2 < totalImages; num2++)
+            {
+                StructAlsonMat alsonMat = (StructAlsonMat)Marshal.PtrToStructure(images, typeof(StructAlsonMat));
+                images = IntPtr.Add(images, sizeof(StructAlsonMat));
+                AlsonMat item = new AlsonMat(alsonMat);
+                list.Add(item);
+            }
+
+            return list;
+        }
+
+        throw new ClientException(num, "Failed to captureTextureImage");
+    }
+
+    public AlsonMat scan(int isDepthMode)
+    {
+        StructAlsonMat data = default(StructAlsonMat);
+        int num = AlsonSDKSharp.ClassicDeviceController_scan(m_deviceController, isDepthMode, out data);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to scan");
+        }
+
+        return new AlsonMat(data);
+    }
+
+    public AlsonMat getDeviceIntrinsics()
+    {
+        StructAlsonMat mat = default(StructAlsonMat);
+        int num = AlsonSDKSharp.ClassicDeviceController_getDeviceIntrinsics(m_deviceController, out mat);
+        if (num != 0)
+        {
+            throw new ClientException(num, "Failed to getDeviceIntrinsics");
+        }
+
+        return new AlsonMat(mat);
+    }
+
+    public int setDeviceExceptionEventCaller(CallbackDelegate callback)
+    {
+        return AlsonSDKSharp.ClassicDeviceController_setDeviceExceptionEventCaller(m_deviceController, callback);
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif

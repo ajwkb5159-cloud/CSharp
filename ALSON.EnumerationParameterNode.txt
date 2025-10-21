@@ -1,0 +1,133 @@
+#region 程序集 AlsonSDKSharp, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null
+// F:\DeviceCommunicationSolution\DeviceCommunication.Core\DeviceCommunication.Core\SDK\ALSON\AlsonSDKSharp.dll
+// Decompiled with ICSharpCode.Decompiler 8.2.0.7535
+#endregion
+
+using System;
+using System.Runtime.InteropServices;
+
+namespace ALSON;
+
+public class EnumerationParameterNode
+{
+    private IntPtr m_enumerationParameterNode = IntPtr.Zero;
+
+    public EnumerationParameterNode(IntPtr node)
+    {
+        m_enumerationParameterNode = node;
+    }
+
+    ~EnumerationParameterNode()
+    {
+        AlsonSDKSharp.EnumerationParameterNode_destructor(m_enumerationParameterNode);
+    }
+
+    public string getKey()
+    {
+        IntPtr key = IntPtr.Zero;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getKey(m_enumerationParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getKey failed");
+        }
+
+        return Marshal.PtrToStringAnsi(key);
+    }
+
+    public string getName()
+    {
+        IntPtr name = IntPtr.Zero;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getName(m_enumerationParameterNode, out name);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getName failed");
+        }
+
+        return Marshal.PtrToStringAnsi(name);
+    }
+
+    public string getDescription()
+    {
+        IntPtr description = IntPtr.Zero;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getDescription(m_enumerationParameterNode, out description);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getDescription failed");
+        }
+
+        return Marshal.PtrToStringAnsi(description);
+    }
+
+    public AlsonParameterVisibility getVisibility()
+    {
+        AlsonParameterVisibility key = AlsonParameterVisibility.BEGINNER;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getVisibility(m_enumerationParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getVisibility failed");
+        }
+
+        return key;
+    }
+
+    public AlsonParameterType getType()
+    {
+        AlsonParameterType key = AlsonParameterType.BOOLEAN;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getType(m_enumerationParameterNode, out key);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getType failed");
+        }
+
+        return key;
+    }
+
+    public void resetValue()
+    {
+        int num = AlsonSDKSharp.EnumerationParameterNode_resetValue(m_enumerationParameterNode);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_resetValue failed");
+        }
+    }
+
+    public string getDefaultValue()
+    {
+        IntPtr value = IntPtr.Zero;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getDefaultValue(m_enumerationParameterNode, out value);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getDefaultValue failed");
+        }
+
+        return Marshal.PtrToStringAnsi(value);
+    }
+
+    public void setValue(string val)
+    {
+        int num = AlsonSDKSharp.EnumerationParameterNode_setValue(m_enumerationParameterNode, val);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_setValue failed,value: " + val);
+        }
+    }
+
+    public string getValue()
+    {
+        IntPtr value = IntPtr.Zero;
+        int num = AlsonSDKSharp.EnumerationParameterNode_getValue(m_enumerationParameterNode, out value);
+        if (num != 0)
+        {
+            throw new ClientException(num, "EnumerationParameterNode_getValue failed");
+        }
+
+        return Marshal.PtrToStringAnsi(value);
+    }
+}
+#if false // 反编译日志
+缓存中的 32 项
+------------------
+解析: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+找到单个程序集: "mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+从以下位置加载: "C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.7.2\mscorlib.dll"
+#endif
